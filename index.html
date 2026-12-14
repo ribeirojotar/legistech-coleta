@@ -247,8 +247,8 @@ function showView(view) {
 
 function isDispensa(licitacao) {
   if(!licitacao) return false;
-  // Modalidade 6 = Dispensa (campo numérico ou string)
-  if(licitacao.modalidade==6 || licitacao.modalidade==='6' || licitacao.modalidade==='Dispensa') return true;
+  // Modalidade 8 = Dispensa (campo numérico ou string)
+  if(licitacao.modalidade==8 || licitacao.modalidade==='8' || licitacao.modalidade==='Dispensa') return true;
   // Fallback: portal licitamaisbrasil geralmente é dispensa
   // Só usar se não tiver modalidade definida
   return false;
@@ -353,7 +353,7 @@ function modalidadeNome(m) {
 function modalidadeBadge(m) {
   if(!m && m!==0) return '';
   const nome=modalidadeNome(m);
-  const isD=(parseInt(m)===6);
+  const isD=(parseInt(m)===8);
   return `<span class="mod-badge ${isD?'mod-dispensa':'mod-pregao'}">${nome}</span>`;
 }
 
